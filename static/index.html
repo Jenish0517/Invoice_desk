@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Desk</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span aria-hidden="true">▤</span> Invoice Desk</div><span>Accounts payable</span></header>
+<main>
+<div class="heading"><div><p class="eyebrow">ACCOUNTS WORKSPACE</p><h1>Review an invoice</h1><p>Extract invoice details, check the source and flag exceptions before payment.</p></div></div>
+<div class="layout">
+<section class="panel source">
+<h2>Invoice source</h2>
+<div class="upload">
+<div class="icon" aria-hidden="true">⇧</div>
+<strong>Upload a supplier invoice</strong>
+<p>PDF, PNG or JPEG · up to 10 MB</p>
+<label class="button primary" for="file">Choose file</label>
+<input id="file" type="file" accept=".pdf,.png,.jpeg,.jpg">
+<button id="sample" class="link">Try a sample invoice</button>
+</div>
+<p id="progress" role="status"></p>
+<div id="document" hidden><h3 id="filename"></h3><div id="preview"></div><details><summary>Extracted source text</summary><pre id="source-text"></pre></details></div>
+</section>
+<section class="panel">
+<h2>Review &amp; verify</h2>
+<div id="empty"><h3>No invoice selected</h3><p>Upload an invoice to see extracted fields, reconciliation checks and duplicate warnings.</p></div>
+<form id="review" hidden>
+<div id="status" class="notice" role="status"></div>
+<ul id="issues"></ul>
+<h3>Invoice details</h3><div id="fields" class="fields"></div>
+<div class="section-head"><h3>Line items</h3><button type="button" id="add" class="secondary">Add line</button></div>
+<div class="table-wrap"><table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th><th></th></tr></thead><tbody id="items"></tbody></table></div>
+<label class="confirm"><input type="checkbox" id="confirm"> I compared the fields and line items with the original invoice.</label>
+<div class="actions"><button id="approve" class="primary">Record review approval</button><button id="export" type="button" class="secondary" disabled>Download JSON</button></div>
+<p id="saved" role="status"></p>
+</form>
+</section>
+</div>
+<footer>Files are processed on this machine. Duplicate checks use approvals saved in this browser.</footer>
+</main>
+</body></html>
